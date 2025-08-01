@@ -1,0 +1,36 @@
+<!DOCTYPE <!DOCTYPE html>
+
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <title>{% block title %}Default Title{% endblock %}</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="/css/style.css">
+    </head>
+    <body>
+        <!--[if lt IE 7]>
+            <p class="browsehappy">You are using an <strong>outdated</strong> browser. Please <a href="#">upgrade your browser</a> to improve your experience.</p>
+        <![endif]-->
+
+        <p class="special">This will always show</p>
+
+        <img src="/img/download.jpg" alt="Alt text for image" />
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages: %}
+                <ul>
+                    {% for message in messages  %}
+                        {{ message }}
+                    {%  endfor %}
+                </ul>
+            {% endif %}
+        {% endwith %}
+                
+
+        {% block content %}This is a default content {% endblock %}
+        
+        <script src="/js/hello.js"></script>
+    </body>
+</html>

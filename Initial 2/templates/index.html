@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Index Title{% endblock %}
+
+
+{% block content %}
+
+{# Home page #}
+<h1>Index Page</h1>
+
+<div>
+    <ul>
+        {% for person in persons %}
+            <li>{{person}}</li><button class="deleteBtn" data-id="{{person.id}}">Delete</button><a href="{{ url_for('details', id=person.id) }}">details</a>
+        {% endfor %}
+    </ul>
+</div>
+
+
+{# Forms to add new users. #}
+<h3>Create New User</h3>
+<form method="POST" action="{{url_for('home')}}">
+    <input type="text" name="full_name" id="full_name" placeholder="Name" required /><br>
+    <input type="number" name="age" id="age" placeholder="Age" required /><br>
+    <input type="submit" value="Submit" /><br>
+</form>
+
+
+
+<script>
+    // Define the deletePerson function first
+    async function deletePerson(id){
+        console.log("deletePerson called with id:", id); // Debug log
+        try {
+            const response = await fetch(`{{ url_for('delete', id=0) }}`.replace('0', id), {
+                method: "DELETE"
+            });
+
+            if(!response.ok){
+                console.error("Response was not ok.");
+                return;
+            }
+
+            console.log("Everything was successful!");
+            // Reload the page to show updated data
+            location.reload();
+        } catch (error) {
+            console.error("Error deleting person:", error);
+        }
+    }
+
+    // Add event listeners to all delete buttons
+    document.addEventListener('DOMContentLoaded', function() {
+        console.log("DOM loaded, setting up delete buttons"); // Debug log
+        const deleteBtns = document.querySelectorAll(".deleteBtn");
+        console.log("Found", deleteBtns.length, "delete buttons"); // Debug log
+        
+        deleteBtns.forEach(btn => {
+            btn.addEventListener("click", function() {
+                const personId = this.getAttribute('data-id');
+                console.log("Button clicked, personId:", personId); // Debug log
+                deletePerson(personId);
+            });
+        });
+    });
+</script>
+{% endblock %}

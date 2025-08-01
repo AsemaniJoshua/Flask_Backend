@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %} Forms {% endblock %}
+
+{% block content %}
+
+<h1>Normal Form</h1>
+<form action="/" method="post">
+    <input type="text" name="name" placeholder="Enter your name"><br>
+    <input type="text" name="email" placeholder="Enter your email"><br>
+    <input type="submit" value="Submit">
+</form>
+
+<h1>File Form</h1>
+<form action="/handle_files" method="post" enctype="multipart/form-data">
+    <input type="file" name="file" accept="image/*">
+    <input type="submit" value="Submit">
+</form>
+
+<h1>File Form with Only Excel and CSV Files</h1>
+<form action="/handle_files" method="post" enctype="multipart/form-data">
+    <input type="file" name="file" accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, text/csv">
+    <input type="submit" value="Submit">
+</form>
+
+
+<h1>File Form that saves files to a folder and serve them later</h1>
+<form action="{{ url_for('save_for_downloads') }}" method="post" enctype="multipart/form-data">
+    <input type="file" name="file" accept="image/*">
+    <input type="submit" value="Submit">
+</form>
+
+
+<h1>Javascript For JSON</h1>
+<form id="json-form" action="" method="post">
+    <input type="text" name="name" id="name" placeholder="Enter your name"><br>
+    <input type="text" name="email" id="email" placeholder="Enter your email"><br>
+    <input type="submit" id="submit" value="Submit">
+</form>
+
+<script>
+    const jsonForm = document.getElementById("json-form");
+
+    jsonForm.addEventListener("submit", async (event) => {
+        // 1. Prevent the default form submission which causes the page to reload
+        event.preventDefault();
+
+        // 2. Get the values from the input fields
+        const name = document.getElementById("name").value;
+        const email = document.getElementById("email").value;
+
+        // 3. Validate the input
+        if (name.trim() === "" || email.trim() === "") {
+            alert("Name and Email fields should not be empty!");
+            return; // Stop the function if validation fails
+        }
+
+        // 4. Send the data using fetch
+        try {
+            const res = await fetch("http://127.0.0.1:5000/handle_json", {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ name, email })
+            });
+            const data = await res.json();
+            alert(data.message);
+        } catch (error) {
+            alert("Error: " + error);
+        }
+    });
+</script>
+
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Todo List{% endblock %}
+
+{% block content %}
+    <h1>Todo List</h1>
+    <form action="{{ url_for('todos.index') }}" method="POST">
+        <input type="text" name="title" placeholder="Enter todo title" required>
+        <button type="submit">Add Todo</button>
+    </form>
+    <ul>
+        {% for todo in todos %}
+            <li>{{ todo.title }} - {% if todo.completed %}Done{% else %}Not Done{% endif %}</li>
+        {% endfor %}
+
+        {% if not todos %}
+            <li>No todos available.</li>
+        {% endif %}
+
+        {# link to people page #}
+        <li><a href="{{ url_for('people.index') }}">Go to People</a></li>
+        {# link to home page #}
+        <li><a href="{{ url_for('core.index') }}">Go to Home</a></li>
+
+    </ul>
+{% endblock %}

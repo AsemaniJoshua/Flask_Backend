@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Auth Index Title{% endblock %}
+
+
+{% block content %}
+
+
+<h1>Auth Index Page</h1>
+
+{% if current_user.is_authenticated  %}
+    <h2>Hello {{ current_user.username }}! </h2>
+{% else %}
+    <h2>Hello! </h2>
+{% endif %}
+
+
+<a href="{{url_for("auth")}}">Index Page</a><br />
+<a href="{{url_for("signup")}}">Sign up </a><br />
+<a href="{{url_for("login")}}">Login </a><br />
+{% if current_user.is_authenticated %}
+<a href="{{url_for("logout")}}">Logout</a><br />
+{% endif %}
+<a href="{{url_for("secure")}}">secure Route</a><br />
+
+
+
+{% endblock %}

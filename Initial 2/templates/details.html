@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Details Title{% endblock %}
+
+
+{% block content %}
+
+
+<h1>Details Page</h1>
+
+<h2>Welcome {{person.full_name}}</h2>
+
+<div>
+    <ul>
+        <li> User Id: {{person.id}}</li>
+        <li> User Name: {{person.full_name}}</li>
+        <li> User Age: {{person.age}}</li>
+    </ul>
+</div>
+
+
+{% endblock %}

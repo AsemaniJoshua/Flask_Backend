@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Login Page{% endblock %}
+
+
+{% block content %}
+
+{% if name and email :%}
+    <p>Hello {{ name }}, Your email is {{ email }}</p>
+{% endif %}
+
+<h1>Login Form To Cater for Sessions and Cookies</h1>
+<form action="{{ url_for('login') }}" method="POST">
+
+    <input type="text" name="name" id="name" required> <br>
+    <input type="email" name="email" id="email" required> <br>
+    <input type="submit" value="Submit">
+
+</form>
+
+<a href="{{ url_for('logout') }}">Log Out</a>
+
+{% endblock %}
