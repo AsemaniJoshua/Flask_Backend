@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+    <h1>Welcome to the Home Page</h1>
+    <ul>
+        <li><a href="{{ url_for('people.index') }}">Go to People</a></li>
+        <li><a href="{{ url_for('todos.index') }}">Go to Todos</a></li>
+    </ul>
+{% endblock %}

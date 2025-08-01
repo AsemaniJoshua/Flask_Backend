@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Auth Sign up Title{% endblock %}
+
+
+{% block content %}
+
+
+<h1>Auth Sign up Page</h1>
+
+<form method="POST">
+    <input type="text" name="username" id="username" placeholder="username" required /><br>
+    <input type="password" name="password" id="password" placeholder="password" required /><br>
+    <input type="text" name="role" id="role" placeholder="role" /><br>
+    <input type="text" name="description" id="description" placeholder="description" /><br>
+    <input name="submit" type="submit" id="submit" value="Submit" required /><br>
+</form>
+
+
+
+{% endblock %}

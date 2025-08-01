@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Hacker{% endblock %}
+
+{% block content%}
+
+        <h1>Hello</h1>
+
+        <p> {{value}}</p>
+        <p> {{text | upper }} </p>
+        <p> {{text | lower }} </p>
+        <p> {{text | title }} </p>
+        <p> {{text | replace('e','E') }} </p>
+        <p> {{text | reverse_string }} </p>
+        <p> {{text | evenCase }} </p>
+        <p> {{text | repeat(5) }} </p>
+
+        <a href="{{ url_for('others') }}">Other</a>
+
+
+        <ul>
+            {%  for i in list   %}
+                {% if i%2 == 0 %}
+                    <li style="color: red;">{{i}}</li>
+                {% endif %}
+            {% endfor %}
+        </ul>
+
+    {% endblock %}
+        

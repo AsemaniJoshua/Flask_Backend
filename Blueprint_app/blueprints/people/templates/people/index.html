@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}People List{% endblock %}
+
+{% block content %}
+    <h1>People List</h1>
+    <form action="{{ url_for('people.index') }}" method="POST">
+        <input type="text" name="name" placeholder="Enter name" required>
+        <input type="number" name="age" placeholder="Enter age" required>
+        <button type="submit">Add Person</button>
+    </form>
+    <ul>
+        {% for person in people %}
+            <li>{{ person.name }} - Age: {{ person.age }}</li>
+        {% endfor %}
+
+        {% if not people %}
+            <li>No people available.</li>
+        {% endif %}
+
+        {# link to todos page #}
+        <li><a href="{{ url_for('todos.index') }}">Go to Todos</a></li>
+        {# link to home page #}
+        <li><a href="{{ url_for('core.index') }}">Go to Home</a></li>
+
+    </ul>
+{% endblock %}
